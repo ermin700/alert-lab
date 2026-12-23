@@ -52,9 +52,9 @@ spec:
             httpGet:
               path: /.backstage/health/v1/readiness
               port: 7007
-            initialDelaySeconds: 15
-            periodSeconds: 10
-            failureThreshold: 12
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 30
           resources:
             requests:
               cpu: 100m
