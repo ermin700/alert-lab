@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: alert-demo
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: alert-demo
+      rules:
+        - alert: AlertDemoDown
+          expr: kube_deployment_status_replicas_available{namespace="alert-lab", deployment="alert-demo"} < 1
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: alert-demo has no available pods
+            description: Check the latest commit in ermin700/alert-lab, then revert it if needed.
