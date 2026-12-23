@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  description: "${{ values.description }}"
+  annotations:
+    backstage.io/kubernetes-label-selector: app=${{ values.name }}
+    backstage.io/kubernetes-namespace: svc-${{ values.name }}
+  links:
+    - url: http://deploy.lab.test/applications/argocd/svc-${{ values.name }}
+      title: Argo CD
+    - url: http://grafana.lab.test/d/svc-${{ values.name }}
+      title: Grafana dashboard
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform
+  system: alert-lab

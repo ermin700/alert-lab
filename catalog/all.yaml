@@ -1,0 +1,67 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: platform
+spec:
+  type: team
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: ermin
+spec:
+  profile:
+    displayName: Ermin
+    email: ermin@lab.test
+  memberOf: [platform]
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: alert-lab
+  description: Everything running in the alert-lab cluster
+spec:
+  owner: platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: alert-demo
+  description: The Day 5 app that fires an alert
+  annotations:
+    backstage.io/kubernetes-label-selector: app=alert-demo
+    backstage.io/kubernetes-namespace: alert-lab
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform
+  system: alert-lab
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: hello
+  description: The Day 3 app
+  annotations:
+    backstage.io/kubernetes-label-selector: app=hello
+    backstage.io/kubernetes-namespace: day3
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform
+  system: alert-lab
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments
+  description: The Day 6 service with a latency target
+  annotations:
+    backstage.io/kubernetes-label-selector: app=payments
+    backstage.io/kubernetes-namespace: day6
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform
+  system: alert-lab

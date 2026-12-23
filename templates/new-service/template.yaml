@@ -1,0 +1,52 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: new-service
+  title: New service
+  description: A web service with an alert, a dashboard and GitOps deployment
+spec:
+  owner: platform
+  type: service
+  parameters:
+    - title: About the service
+      required: [name, description]
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Lowercase letters, numbers and dashes, such as payments-api
+          pattern: '^[a-z]([a-z0-9-]*[a-z0-9])?$'
+          maxLength: 30
+        description:
+          title: What does it do?
+          type: string
+          pattern: '^[A-Za-z0-9 .,-]+$'
+          maxLength: 100
+        replicas:
+          title: Number of pods
+          type: integer
+          enum: [1, 2, 3]
+          default: 2
+  steps:
+    - id: fetch
+      name: Create the files
+      action: fetch:template
+      input:
+        url: ./content
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          replicas: ${{ parameters.replicas }}
+    - id: pr
+      name: Open a pull request
+      action: publish:github:pull-request
+      input:
+        repoUrl: github.com?owner=ermin700&repo=alert-lab
+        branchName: new-service-${{ parameters.name }}
+        title: Add service ${{ parameters.name }}
+        description: Created from the New service template in Backstage.
+        targetPath: apps/${{ parameters.name }}
+  output:
+    links:
+      - title: Review and merge the pull request
+        url: ${{ steps.pr.output.remoteUrl }}
