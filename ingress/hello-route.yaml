@@ -11,6 +11,6 @@ spec:
   http:
     - route:
         - destination:
-            host: hello.lab
+            host: hello
             port:
               number: 80
