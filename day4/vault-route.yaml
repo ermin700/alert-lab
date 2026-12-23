@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: vault
+  namespace: day4
+spec:
+  hosts:
+    - vault.lab.test
+  gateways:
+    - istio-ingress/lab-gateway
+  http:
+    - route:
+        - destination:
+            host: vault
+            port:
+              number: 80
