@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  hosts:
+    - grafana.lab.test
+  gateways:
+    - istio-ingress/lab-gateway
+  http:
+    - route:
+        - destination:
+            host: monitoring-grafana
+            port:
+              number: 80

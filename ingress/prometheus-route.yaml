@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: prometheus
+  namespace: monitoring
+spec:
+  hosts:
+    - prometheus.lab.test
+  gateways:
+    - istio-ingress/lab-gateway
+  http:
+    - route:
+        - destination:
+            host: monitoring-kube-prometheus-prometheus
+            port:
+              number: 9090

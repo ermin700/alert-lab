@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  hosts:
+    - deploy.lab.test
+  gateways:
+    - istio-ingress/lab-gateway
+  http:
+    - route:
+        - destination:
+            host: argocd-server
+            port:
+              number: 80
