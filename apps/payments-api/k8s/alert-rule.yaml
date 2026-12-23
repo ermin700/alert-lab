@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: payments-api
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: payments-api
+      rules:
+        - alert: ServiceDown
+          expr: kube_deployment_status_replicas_available{namespace="svc-payments-api", deployment="payments-api"} < 1
+          for: 1m
+          labels:
+            severity: warning
+            service: payments-api
+          annotations:
+            summary: payments-api has no available pods

@@ -1,0 +1,18 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments-api
+  description: "payments-api"
+  annotations:
+    backstage.io/kubernetes-label-selector: app=payments-api
+    backstage.io/kubernetes-namespace: svc-payments-api
+  links:
+    - url: http://deploy.lab.test/applications/argocd/svc-payments-api
+      title: Argo CD
+    - url: http://grafana.lab.test/d/svc-payments-api
+      title: Grafana dashboard
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform
+  system: alert-lab
