@@ -19,6 +19,8 @@ backend:
   database:
     client: pg
     pluginDivisionMode: schema
+    ensureExists: false
+    ensureSchemaExists: true
     connection:
       host: ${POSTGRES_HOST}
       port: ${POSTGRES_PORT}
