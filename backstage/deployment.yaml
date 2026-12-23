@@ -15,7 +15,7 @@ spec:
       serviceAccountName: backstage
       containers:
         - name: backstage
-          image: ghcr.io/backstage/backstage:1.58.0
+          image: ghcr.io/backstage/backstage:1.55.2
           command: ["node", "packages/backend", "--config", "/config/app-config.yaml"]
           envFrom:
             - secretRef:
