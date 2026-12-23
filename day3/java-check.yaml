@@ -1,0 +1,12 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: java-check
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: java
+          image: eclipse-temurin:17-jre
+          command: ["java", "-version"]
