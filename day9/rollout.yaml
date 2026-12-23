@@ -35,7 +35,7 @@ spec:
             - ./podinfo
             - --port=9898
             - --port-metrics=9797
-            - --random-error=false
+            - --random-error=true
           env:
             - name: PODINFO_UI_MESSAGE
               value: version one
