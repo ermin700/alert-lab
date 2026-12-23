@@ -1,0 +1,65 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: checkout
+  labels:
+    app: checkout
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: checkout
+  strategy:
+    canary:
+      steps:
+        - setWeight: 25
+        - pause: { duration: 90s }
+        - analysis:
+            templates:
+              - templateName: success-rate
+            args:
+              - name: hash
+                valueFrom:
+                  podTemplateHashValue: Latest
+        - setWeight: 50
+        - pause: { duration: 30s }
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: checkout
+          image: ghcr.io/stefanprodan/podinfo:7.1.0
+          command:
+            - ./podinfo
+            - --port=9898
+            - --port-metrics=9797
+            - --random-error=false
+          env:
+            - name: PODINFO_UI_MESSAGE
+              value: version one
+          ports:
+            - name: http
+              containerPort: 9898
+            - name: metrics
+              containerPort: 9797
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout
+  labels:
+    app: checkout
+spec:
+  selector:
+    app: checkout
+  ports:
+    - name: http
+      port: 9898
+    - name: metrics
+      port: 9797

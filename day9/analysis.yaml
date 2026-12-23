@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: success-rate
+spec:
+  args:
+    - name: hash
+  metrics:
+    - name: success-rate
+      interval: 20s
+      count: 3
+      failureLimit: 0
+      successCondition: len(result) > 0 && result[0] >= 0.95
+      provider:
+        prometheus:
+          address: http://prometheus-operated.monitoring.svc:9090
+          query: |
+            sum(rate(http_request_duration_seconds_count{namespace="day9", path="api_info", rollouts_pod_template_hash="{{args.hash}}", status=~"2.."}[1m]))
+            /
+            sum(rate(http_request_duration_seconds_count{namespace="day9", path="api_info", rollouts_pod_template_hash="{{args.hash}}"}[1m]))
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: checkout
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: checkout
+  podTargetLabels: ["rollouts-pod-template-hash"]
+  endpoints:
+    - port: metrics
+      interval: 10s
