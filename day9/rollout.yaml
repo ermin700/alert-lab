@@ -38,7 +38,7 @@ spec:
             - --random-error=false
           env:
             - name: PODINFO_UI_MESSAGE
-              value: version one
+              value: version two
           ports:
             - name: http
               containerPort: 9898
