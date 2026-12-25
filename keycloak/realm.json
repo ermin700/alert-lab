@@ -1,0 +1,40 @@
+{
+  "realm": "platform",
+  "enabled": true,
+  "displayName": "Platform",
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "clients": [
+    {
+      "clientId": "backstage",
+      "name": "Backstage",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${BACKSTAGE_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "https://backstage.lab.test/api/auth/oidc/handler/frame"
+      ],
+      "webOrigins": ["https://backstage.lab.test"]
+    }
+  ],
+  "users": [
+    {
+      "username": "ermin",
+      "enabled": true,
+      "firstName": "Ermin",
+      "lastName": "Lab",
+      "email": "ermin@lab.test",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${LAB_USER_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
