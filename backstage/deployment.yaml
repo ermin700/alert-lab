@@ -15,11 +15,13 @@ spec:
       serviceAccountName: backstage
       containers:
         - name: backstage
-          image: ghcr.io/backstage/backstage:1.55.2
+          image: ermin700/backstage-portal:263ee1b4dc7608b5453a337785758ddf2fb5db6e
           command: ["node", "packages/backend", "--config", "/config/app-config.yaml"]
           envFrom:
             - secretRef:
                 name: backstage-secrets
+            - secretRef:
+                name: backstage-login
           env:
             - name: POSTGRES_HOST
               valueFrom:

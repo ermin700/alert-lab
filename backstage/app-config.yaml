@@ -1,6 +1,6 @@
 app:
   title: My Backstage Portal
-  baseUrl: http://backstage.lab.test
+  baseUrl: https://backstage.lab.test
   packages: all
   extensions:
     - page:catalog:
@@ -8,14 +8,13 @@ app:
           path: /
 
 organization:
-  name: My Company
+  name: Ermin Labs
 
 backend:
-  baseUrl: http://backstage.lab.test
+  baseUrl: https://backstage.lab.test
   listen: ':7007'
   csp:
     connect-src: ["'self'", 'http:', 'https:']
-    upgrade-insecure-requests: false
   database:
     client: pg
     pluginDivisionMode: schema
@@ -29,10 +28,19 @@ backend:
       database: ${POSTGRES_DB}
 
 auth:
+  environment: production
+  session:
+    secret: ${SESSION_SECRET}
   providers:
-    guest:
-      dangerouslyAllowOutsideDevelopment: true
-      userEntityRef: user:default/ermin
+    oidc:
+      production:
+        metadataUrl: http://keycloak.keycloak.svc:8080/realms/platform/.well-known/openid-configuration
+        clientId: backstage
+        clientSecret: ${OIDC_CLIENT_SECRET}
+        prompt: auto
+        signIn:
+          resolvers:
+            - resolver: emailMatchingUserEntityProfileEmail
 
 permission:
   enabled: true
